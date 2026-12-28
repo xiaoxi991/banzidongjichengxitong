@@ -1,0 +1,152 @@
+<Window x:Class="EndfieldIndustry.TutorialWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="终末地工业半自动集成系统 · 新手教程" Width="930" Height="900"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="{StaticResource Bg0}" WindowStyle="SingleBorderWindow">
+    <Grid Background="{StaticResource Bg0}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Margin="34,26,34,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Border Width="58" Height="58" CornerRadius="16" Background="#FFF4C454">
+                <TextBlock Text="终" FontSize="28" FontWeight="Bold" Foreground="#15120A"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel Grid.Column="1" Margin="16,2,0,0">
+                <TextBlock Text="欢迎来到终末地工业半自动集成系统" FontSize="24" FontWeight="Bold"/>
+                <TextBlock Text="服主控制台 · 开始之前请阅读这份快速教程" Foreground="{StaticResource Muted}" Margin="0,6,0,0" FontSize="12.5"/>
+            </StackPanel>
+            <Border Grid.Column="2" Style="{StaticResource StatusChip}" VerticalAlignment="Top" Margin="0,8,0,0">
+                <TextBlock Text="6 步上手" Foreground="{StaticResource Teal}" FontSize="11" FontWeight="SemiBold"/>
+            </Border>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="34,2,34,4">
+            <StackPanel>
+                <Border Style="{StaticResource Card}" Background="#FF0E1924" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="48"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="32" Height="32" CornerRadius="16" Background="#33F4C454" VerticalAlignment="Top">
+                            <TextBlock Text="1" Foreground="{StaticResource Accent}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="看总览，确认服务器环境" FontSize="14.5" FontWeight="SemiBold"/>
+                            <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0"
+                                       Text="主界面会显示插件、服务器状态和最近动态。左侧「自定义称号」支持静态文字、单色/彩色和 20 款动态风格，右上角预览会实时播放动画；如果路径不对，到「环境设置」修改 LabAPI 根目录和端口 7777 后保存。"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="48"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="32" Height="32" CornerRadius="16" Background="#2648D6C0" VerticalAlignment="Top">
+                            <TextBlock Text="2" Foreground="{StaticResource Teal}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="扫描并管理插件" FontSize="14.5" FontWeight="SemiBold"/>
+                            <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0"
+                                       Text="左侧「插件管理」会自动读取 LabAPI 插件目录里的 DLL 和配置。点「启用 / 停用」会写入该插件的 properties.yml（找不到配置的插件会用文件名开关），重启服务器后生效。"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="48"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="32" Height="32" CornerRadius="16" Background="#33F4C454" VerticalAlignment="Top">
+                            <TextBlock Text="3" Foreground="{StaticResource Accent}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="添加压缩包" FontSize="14.5" FontWeight="SemiBold"/>
+                            <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0"
+                                       Text="左侧「添加压缩包」选择 zip，软件会先安全校验并解压到暂存区，显示里面找到的 DLL；确认后复制到插件目录，覆盖前自动备份。源码包（没有 DLL）会被识别并提示，不会假装安装成功。"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="48"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="32" Height="32" CornerRadius="16" Background="#2648D6C0" VerticalAlignment="Top">
+                            <TextBlock Text="4" Foreground="{StaticResource Teal}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="离线测试" FontSize="14.5" FontWeight="SemiBold"/>
+                            <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0"
+                                       Text="在「离线测试」勾选插件并开始测试，软件会把插件复制到隔离沙盒，自动检查程序集、依赖 DLL、LabAPI 版本和插件入口类。测试只读元数据，不会连接或修改在线服务器。结果也会写入运行日志。"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="48"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="32" Height="32" CornerRadius="16" Background="#33F4C454" VerticalAlignment="Top">
+                            <TextBlock Text="5" Foreground="{StaticResource Accent}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="运行日志与自动红色诊断" FontSize="14.5" FontWeight="SemiBold"/>
+                            <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0"
+                                       Text="日志页汇总最新服务器日志、离线测试日志和软件日志。含有 ERROR / Exception / 失败 的条目会自动标红，并在下方显示一条中文诊断注释；警告会标为橙色。可按来源过滤，只查看错误。"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,4">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="48"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="32" Height="32" CornerRadius="16" Background="#33FF7777" VerticalAlignment="Top">
+                            <TextBlock Text="6" Foreground="{StaticResource Red}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="管理员系统 · 修改权限前必读" FontSize="14.5" FontWeight="SemiBold" Foreground="#FFFFB0B0"/>
+                            <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0"
+                                       Text="「管理员系统」会读写服务器人员文本 config_remoteadmin.txt 的 Members 段，可给账号升级、下权或移除。授予 owner/admin 可能带来封禁、强制角色、ServerConsoleCommands 等高权限！每次进入必须先滚动读完强制警告，再勾选「已确定自己承担后果与风险」并确认；拒绝会返回主页。每次改动前软件会自动备份，完整警告见随附的《管理员权限警告.txt》。"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="34,15">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Foreground="{StaticResource Muted}" FontSize="12" Text="GitHub：xiaoxi991"/>
+                    <TextBlock Foreground="{StaticResource Dim}" Margin="10,0" Text="·"/>
+                    <TextBlock Foreground="{StaticResource Muted}" FontSize="12" Text="问题反馈：GitHub Issues"/>
+                    <Button Content="GitHub Issues ↗" Style="{StaticResource SecondaryButton}" Padding="10,4" Margin="10,0,0,0" Click="OpenGitHubIssues_Click"/>
+                </StackPanel>
+                <Button Name="StartButton" Content="我已知晓 · 进入终末地工业半自动集成系统  →" Style="{StaticResource PrimaryButton}"
+                        HorizontalAlignment="Right" Padding="22,11" Click="StartButton_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

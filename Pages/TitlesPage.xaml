@@ -1,0 +1,180 @@
+<UserControl x:Class="EndfieldIndustry.Pages.TitlesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Hero -->
+        <Border CornerRadius="14" Padding="20,16" BorderBrush="#33F4C454" BorderThickness="1" Margin="0,0,0,12">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FF1B2A39" Offset="0"/>
+                    <GradientStop Color="#FF0E1822" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="CUSTOM TITLES · 玩家称号" Foreground="{StaticResource Accent}" FontSize="10.5" FontWeight="SemiBold"/>
+                    <TextBlock Text="20 款动态风格 · 给玩家一枚专属称号" FontSize="22" FontWeight="Bold" Margin="0,7,0,0"/>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,0"
+                               Text="文字模式：静态固定文字 / 动态风格（之前的 20 款动态称号全部可选）；颜色模式：单色固定颜色 / 彩色（使用该风格的原版配色，静态彩色则循环色板）。右侧预览会实时播放。"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="20,0,0,0" VerticalAlignment="Center">
+                    <Border Background="#0F000000" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10" Padding="13,9" MinWidth="190">
+                        <StackPanel>
+                            <TextBlock Text="当前称号规则" Foreground="{StaticResource Dim}" FontSize="10.5"/>
+                            <TextBlock x:Name="RuleCountText" Text="0 条" Foreground="{StaticResource Accent}" FontSize="17" FontWeight="Bold" Margin="0,2,0,0"/>
+                            <TextBlock x:Name="PluginStatusText" Text="运行插件：检测中…" Foreground="{StaticResource Muted}" FontSize="10.5" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- warnings / plugin actions -->
+        <StackPanel Grid.Row="1">
+            <Border x:Name="LegacyWarning" Visibility="Collapsed" Background="#22F4C454" BorderBrush="#66F4C454" BorderThickness="1" CornerRadius="9" Padding="13,9" Margin="0,0,0,10">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBlock Foreground="#FFF0D58C" FontSize="11.5" TextWrapping="Wrap"
+                               Text="⚠ 检测到旧版 DynamicBadge 仍在启用：它只支持固定文字的轮播动画，会和这里的自定义称号冲突。建议停用它（重启服务器后生效）。"/>
+                    <Button Grid.Column="1" Content="停用旧版 DynamicBadge" Style="{StaticResource SmallButton}" Margin="12,0,0,0" Click="DisableLegacy_Click"/>
+                </Grid>
+            </Border>
+            <Border x:Name="MissingPluginBanner" Visibility="Collapsed" Background="#22FF7777" BorderBrush="#66FF7777" BorderThickness="1" CornerRadius="9" Padding="13,9" Margin="0,0,0,10">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBlock Foreground="#FFFFB8B8" FontSize="11.5" TextWrapping="Wrap"
+                               Text="尚未安装 CustomTitles 运行插件。可以在这里安装内嵌插件，安装后需要重启服务器才会加载；软件可以正常创建称号配置。"/>
+                    <Button Grid.Column="1" Content="安装运行插件" Style="{StaticResource PrimaryButton}" Margin="12,0,0,0" Padding="14,7" Click="InstallPlugin_Click"/>
+                </Grid>
+            </Border>
+        </StackPanel>
+
+        <!-- Main -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.18*"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- list -->
+            <Border Grid.Column="0" Style="{StaticResource Card}" Padding="17,15">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="称号规则" Style="{StaticResource CardTitle}"/>
+                            <TextBlock Text="同一玩家命中多条时，排在前面的生效。" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <Button Content="↻ 刷新" Style="{StaticResource GhostButton}" HorizontalAlignment="Right" Click="Refresh_Click"/>
+                    </Grid>
+                    <Grid Grid.Row="1" Margin="0,10,0,0">
+                        <DataGrid x:Name="TitlesGrid" Style="{StaticResource DarkGrid}" RowHeight="47" SelectionChanged="TitlesGrid_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="目标玩家（昵称 / UserId）" Binding="{Binding TargetDisplay}" Width="1.6*"/>
+                                <DataGridTextColumn Header="称号文字" Binding="{Binding TextDisplay}" Width="1.4*"/>
+                                <DataGridTextColumn Header="文字 / 风格" Binding="{Binding TextMode}" Width="92"/>
+                                <DataGridTextColumn Header="颜色" Binding="{Binding ColorMode}" Width="78"/>
+                                <DataGridTextColumn Header="状态" Binding="{Binding StateText}" Width="52"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <StackPanel x:Name="EmptyHint" VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False">
+                            <TextBlock Text="✦" FontSize="32" Foreground="{StaticResource Accent}" HorizontalAlignment="Center"/>
+                            <TextBlock Text="还没有自定义称号" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                            <TextBlock Text="在右边填好目标玩家、称号文字，然后点「保存称号」。" Foreground="{StaticResource Muted}" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Grid.Row="2" x:Name="SaveStatusText" Foreground="{StaticResource Teal}" FontSize="11" Margin="0,8,0,0"/>
+                </Grid>
+            </Border>
+
+            <!-- editor -->
+            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="17,15">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <TextBlock x:Name="EditModeText" Text="新建称号" Style="{StaticResource CardTitle}"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="＋ 新建" Style="{StaticResource GhostButton}" Click="New_Click"/>
+                            <Button Content="更新运行插件" Style="{StaticResource GhostButton}" Click="InstallPlugin_Click" ToolTip="写入软件内嵌的 CustomTitles.dll；重启服务器后生效"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- 固定在顶部的实时动画预览：选择风格 / 改文字 / 改颜色时马上能看到动作 -->
+                    <Border Grid.Row="1" Background="#FF09131C" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="9" Padding="15,6" Margin="0,10,0,9" MinHeight="62">
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <TextBlock Text="动态预览 · 实时播放" Foreground="{StaticResource Dim}" FontSize="10" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="PreviewText" Grid.Row="1" Text="称号预览文字" FontSize="21" FontWeight="Bold" FontFamily="{StaticResource UiFont}" TextAlignment="Center"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" TextTrimming="None"/>
+                        </Grid>
+                    </Border>
+
+                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="0,0,4,0">
+                            <TextBlock Text="目标玩家（昵称关键字 或 完整 UserId；* = 所有玩家）" Foreground="{StaticResource Dim}" FontSize="10.5" Margin="0,1,0,5"/>
+                            <TextBox x:Name="TargetBox" Style="{StaticResource Input}" Height="36" ToolTip="例如：小茜 或 7656119...@steam 或 *"/>
+
+                            <TextBlock Text="称号文字（最多 32 字）" Foreground="{StaticResource Dim}" FontSize="10.5" Margin="0,10,0,5"/>
+                            <TextBox x:Name="TitleTextBox" Style="{StaticResource Input}" Height="36" MaxLength="32" TextChanged="TitleTextBox_TextChanged"/>
+
+                            <Grid Margin="0,11,0,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <CheckBox x:Name="DynamicCheck" Content="启用动态风格（20 款可选）" Foreground="{StaticResource TextMain}" FontSize="12" Click="Option_Click"/>
+                                <CheckBox x:Name="ColorfulCheck" Grid.Column="1" Content="彩色称号（风格原色 / 色板循环）" Foreground="{StaticResource TextMain}" FontSize="12" Click="Option_Click"/>
+                            </Grid>
+                            <TextBlock Style="{StaticResource Hint}" Margin="0,5,0,0" Text="不勾动态 = 静态固定文字；不勾彩色 = 单色，使用下方选中的固定颜色。"/>
+
+                            <Border x:Name="StyleSection" Visibility="Collapsed" Background="#FF0A131C" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,8,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="选择动态风格（01–20 是之前演示的全部 20 款）" Foreground="{StaticResource Accent}" FontSize="10.5" FontWeight="SemiBold"/>
+                                    <WrapPanel x:Name="StylePanel" Margin="0,6,0,0"/>
+                                    <TextBlock x:Name="StyleHintText" Foreground="{StaticResource Muted}" FontSize="10.5" TextWrapping="Wrap" Margin="1,2,0,0" Text="01 光标打字机 · 逐字打出，旁边有闪烁光标"/>
+                                </StackPanel>
+                            </Border>
+                            <CheckBox x:Name="EnabledCheck" Content="启用这条称号" IsChecked="True" Foreground="{StaticResource Muted}" FontSize="11.5" Margin="0,8,0,0" Click="Option_Click"/>
+
+                            <Grid Margin="0,11,0,4">
+                                <TextBlock Text="单色固定颜色（彩色模式下自动配色）" Foreground="{StaticResource Dim}" FontSize="10.5"/>
+                                <TextBlock x:Name="ColorPickText" HorizontalAlignment="Right" Foreground="{StaticResource Accent}" FontSize="10.5"/>
+                            </Grid>
+                            <WrapPanel x:Name="ColorPanel"/>
+
+                            <TextBlock Style="{StaticResource Hint}" Margin="0,5,0,0"
+                                       Text="保存后写入 LabAPI\configsǿ7\CustomTitles	itles.json；运行插件每 0.5 秒检查一次文件变化，约 1 秒内实时生效，不需要重启服务器。"/>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="保存称号" Style="{StaticResource PrimaryButton}" Click="Save_Click" Padding="18,9"/>
+                        <Button x:Name="DeleteButton" Content="删除选中的称号" Style="{StaticResource DangerButton}" Margin="9,0,0,0" Click="Delete_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <TextBlock Grid.Row="3" Foreground="{StaticResource Dim}" FontSize="10.5" Margin="1,9,0,0"
+                   Text="称号由 CustomTitles 运行插件写入玩家的 GroupName / GroupColor；玩家离开、规则停用或删除后自动还原原称号与颜色。"/>
+    </Grid>
+</UserControl>

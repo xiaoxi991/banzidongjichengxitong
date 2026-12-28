@@ -1,0 +1,75 @@
+<Window x:Class="EndfieldIndustry.UsageWarningWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="使用警告 · 请阅读" Width="800" Height="720"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="{StaticResource Bg0}" WindowStyle="SingleBorderWindow">
+    <Grid Background="{StaticResource Bg0}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Margin="34,26,34,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Width="56" Height="56" CornerRadius="16" Background="#FFFFB454">
+                <TextBlock Text="!" FontSize="34" FontWeight="Bold" Foreground="#FF15120A"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                <TextBlock Text="使用警告 · 请在使用前仔细阅读" FontSize="24" FontWeight="Bold"/>
+                <TextBlock Text="每次启动都会显示本警告，确认后才进入终末地工业半自动集成系统" Foreground="{StaticResource Muted}" Margin="0,7,0,0" FontSize="12.5"/>
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="34,0,34,6">
+            <StackPanel>
+                <Border Style="{StaticResource Card}" Padding="20,16" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="数据与隐私" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Accent}"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextMain}" FontSize="13.5" LineHeight="25" Margin="0,8,0,0"
+                                   Text="该软件会读取服务器配置、插件，以及部分重要信息。如果介意，请尽快删除本软件。"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Padding="20,16" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="官方来源与问题反馈" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Teal}"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextMain}" FontSize="13.5" LineHeight="25" Margin="0,8,0,0"
+                                   Text="GitHub：xiaoxi991。问题反馈请使用 GitHub Issues：https://github.com/xiaoxi991/banzidongjichengxitong/issues"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextMain}" FontSize="13.5" LineHeight="25" Margin="0,5,0,0"
+                                   Text="本软件为公益软件，无任何收费项目；如有收费则为盗版。"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#22FF7777" BorderBrush="#99FF7777" BorderThickness="1.2" CornerRadius="12" Padding="20,16">
+                    <StackPanel>
+                        <TextBlock Text="⚠ 盗版与传播风险" FontSize="15" FontWeight="Bold" Foreground="#FFFFB0B0"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#FFFFD0D0" FontSize="13.5" LineHeight="25" Margin="0,8,0,0"
+                                   Text="其他渠道获取的皆为病毒，禁止分享他人，以免信息被盗取。"/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Style="{StaticResource Hint}" Margin="2,14,0,0" TextWrapping="Wrap"
+                           Text="点击「确认 · 我已知晓风险」表示你已阅读、理解并接受以上全部内容；点击「拒绝 · 退出软件」将直接退出本软件。"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="34,15">
+            <Grid>
+                <TextBlock Foreground="{StaticResource Muted}" FontSize="11.5" VerticalAlignment="Center"
+                           Text="终末地工业半自动集成系统 · 本地服主控制台 · 不联网上传"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="RejectButton" Content="拒绝 · 退出软件" Style="{StaticResource DangerButton}"
+                            Padding="22,11" Click="Reject_Click"/>
+                    <Button x:Name="ConfirmButton" Content="确认 · 我已知晓风险" Style="{StaticResource PrimaryButton}"
+                            Margin="12,0,0,0" Padding="24,11" Click="Confirm_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

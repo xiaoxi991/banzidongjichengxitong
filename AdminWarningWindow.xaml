@@ -1,0 +1,59 @@
+<Window x:Class="EndfieldIndustry.AdminWarningWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="管理员权限警告 · 必须阅读" Width="900" Height="735"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False"
+        Background="{StaticResource Bg0}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Background="#FF2A1015" BorderBrush="#66FF6666" BorderThickness="0,0,0,1" Padding="28,20">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="⚠" Foreground="{StaticResource Red}" FontSize="31" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                <StackPanel>
+                    <TextBlock Text="管理员权限操作警告 · 强制阅读" Foreground="#FFFFB7B7" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Text="在进入管理员系统之前，必须把这份警告滚动阅读完，并亲自确认承担风险。" Foreground="#FFD8B3B3" FontSize="12" Margin="0,4,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer x:Name="WarningScroll" Grid.Row="1" Margin="28,18,28,10"
+                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      ScrollChanged="WarningScroll_ScrollChanged">
+            <Border Background="#FF0C1620" BorderBrush="#44FF7777" BorderThickness="1" CornerRadius="10" Padding="23,18">
+                <StackPanel>
+                    <TextBlock x:Name="WarningText" TextWrapping="Wrap" Foreground="#FFE4ECF1" FontSize="14" LineHeight="27"/>
+                    <TextBlock Text="— 警告结束 —" Foreground="{StaticResource Dim}" FontSize="11" HorizontalAlignment="Center" Margin="0,18,0,0"/>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="#FF0A1119" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="28,15">
+            <StackPanel>
+                <TextBlock x:Name="ReadHintText" Foreground="{StaticResource Orange}" FontSize="12"
+                           Text="请先把上面的警告完整滚动到最底部。未读完时无法确认。"/>
+                <CheckBox x:Name="ConfirmCheck" IsEnabled="False" Foreground="{StaticResource TextMain}" FontSize="13.5"
+                          Margin="0,10,0,0" Click="ConfirmCheck_Click">
+                    <TextBlock Text="我确认：已确定自己承担后果与风险" FontWeight="SemiBold"/>
+                </CheckBox>
+                <Border x:Name="ConfirmNotice" Visibility="Collapsed" Background="#2448D6C0" BorderBrush="#7748D6C0"
+                        BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,9,0,0">
+                    <TextBlock x:Name="ConfirmNoticeText" Text="已确定自己承担后果与风险" Foreground="#FF8EF3E4" FontSize="13.5" FontWeight="SemiBold"/>
+                </Border>
+                <Grid Margin="0,15,0,0">
+                    <TextBlock Foreground="{StaticResource Dim}" FontSize="10.5" VerticalAlignment="Center"
+                               Text="确认后会进入管理员系统；拒绝或关闭窗口会返回主页面。"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="RejectButton" Content="拒绝并返回主页面" Style="{StaticResource DangerButton}" Padding="17,9" Click="Reject_Click"/>
+                        <Button x:Name="ConfirmButton" Content="确认并进入管理员系统" Style="{StaticResource PrimaryButton}"
+                                IsEnabled="False" Margin="10,0,0,0" Padding="18,9" Click="Confirm_Click"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
